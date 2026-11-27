@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brava Buffalo</title>
+<meta name="description" content="Brava: pechuga empanizada bañada en salsa buffalo. Crujiente por fuera, peligrosa por dentro. Elegí tu nivel de picante.">
+<meta name="theme-color" content="#1c0e08">
+<meta property="og:title" content="Brava · Pollo Buffalo">
+<meta property="og:description" content="Crujiente por fuera. Peligrosa por dentro. Es tan rica que tu mujer se pondrá celosa.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/portada.webp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c0e08'/%3E%3Cpath d='M32 8C32 8 15 29 15 41a17 17 0 0 0 34 0C49 29 32 8 32 8Z' fill='%23ff5a1f'/%3E%3Cellipse cx='25' cy='40' rx='4' ry='6' fill='%23fff3e3' opacity='.5'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* Layout: dark hero → orange ticker → pinned fall scene → peach menu board → heat dial → deep-sauce sides → ink footer.
+   Single committed look (no light/dark switch): every band sets its own colors. */
+:root{
+  --char:#1c0e08;        /* carbón tostado: fondo principal */
+  --char-glow:#3d1b0c;
+  --char-edge:#110704;
+  --ink:#060201;         /* el apagón / pie */
+  --sauce:#ff5a1f;       /* buffalo */
+  --sauce-deep:#b3330a;  /* naranja para texto sobre claro */
+  --sauce-band:#a82a07;  /* banda de acompañantes */
+  --crust:#f4b860;       /* empanizado */
+  --cream:#fff3e3;       /* texto claro */
+  --muted:#dcbfa6;
+  --peach:#ffe6d1;       /* fondo del menú */
+  --peach-2:#ffd6b8;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter-l:max(20px,env(safe-area-inset-left,0px));
+  --gutter-r:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+html{background:var(--char);scroll-behavior:smooth}
+body{background:var(--char);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.display{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:.005em;text-wrap:balance;margin:0}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin:0}
+:focus-visible{outline:3px solid var(--crust);outline-offset:3px}
+
+/* ---------- barra superior ---------- */
+.top{
+  position:fixed;z-index:50;left:0;right:0;top:0;
+  padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(var(--char-edge),rgba(17,7,4,.0));
+  transition:transform .35s ease,background .35s ease;
+}
+.top.solid{background:rgba(17,7,4,.92);backdrop-filter:blur(8px)}
+.top.away{transform:translateY(-110%)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:var(--display);font-weight:900;font-size:30px;letter-spacing:.02em;text-decoration:none;text-transform:uppercase}
+.logo span{color:var(--sauce)}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--crust)}
+.nav .links{display:none}
+@media (min-width:700px){.nav .links{display:inline-flex}}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;
+  background:var(--sauce);color:var(--ink);font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;
+  transition:background .2s ease,transform .2s ease;
+}
+.btn:hover{background:var(--crust)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px rgba(255,243,227,.4)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--crust);color:var(--crust)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* ---------- portada ---------- */
+.hero{
+  position:relative;overflow:hidden;background:var(--char-edge);
+  padding-block:calc(96px + env(safe-area-inset-top,0px)) 0;
+}
+.hero-in{position:relative;z-index:2}
+.hero-copy{display:flex;flex-direction:column;gap:20px;min-width:0;max-width:640px}
+.hero .eyebrow{color:var(--crust)}
+.hero .eyebrow b{color:var(--sauce)}
+.hero h1{font-size:clamp(54px,7.4vw,112px)}
+.hero h1 em{font-style:normal;color:var(--sauce)}
+.hero p.lead{margin:0;max-width:36ch;font-size:clamp(17px,1.5vw,20px);color:var(--muted)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-photo{
+  display:block;margin-top:20px;max-width:none;transform:translate3d(0,var(--py,0px),0);will-change:transform;
+  width:calc(100% + var(--gutter-l) + var(--gutter-r));margin-left:calc(-1 * var(--gutter-l));
+  height:min(76vw,420px);object-fit:cover;object-position:100% 55%;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 22%);mask-image:linear-gradient(to bottom,transparent 0%,#000 22%);
+}
+@media (min-width:900px){
+  .hero{min-height:clamp(600px,88vh,860px);display:flex;align-items:center;padding-block:calc(96px + env(safe-area-inset-top,0px)) 64px}
+  .hero-in{width:100%}
+  .hero-copy{max-width:min(44%,600px)}
+  .hero-photo{
+    position:absolute;z-index:0;right:-3%;top:50%;transform:translate3d(0,calc(-46% + var(--py,0px)),0);width:min(80%,1400px);height:auto;margin:0;object-fit:fill;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%),linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 26%),linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%);
+    mask-composite:intersect;
+  }
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(17,7,4,.7) 0%,rgba(17,7,4,0) 45%)}
+}
+
+/* ---------- franja ---------- */
+.ticker{background:var(--sauce);color:var(--ink);overflow:hidden;padding-block:14px;border-top:2px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;animation:run 26s linear infinite}
+.ticker span{font-family:var(--display);font-weight:900;font-size:clamp(22px,3vw,34px);text-transform:uppercase;white-space:nowrap;padding-right:.6em}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ---------- la caída ---------- */
+.scene{position:relative;height:460vh}
+.pin{
+  position:sticky;top:env(safe-area-inset-top,0px);
+  height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow:hidden;
+  background:radial-gradient(120% 75% at 50% 82%,var(--char-glow) 0%,var(--char) 52%,var(--char-edge) 100%);
+}
+.world{position:absolute;inset:0;z-index:1}
+.world.jolt{animation:jolt .32s linear}
+/* video de la caída: avanza con el scroll; la pechuga/salsa de abajo quedan de respaldo mientras carga o si falla */
+.pin.has-video{background:var(--char-edge)}
+.vid{
+  position:absolute;left:50%;top:50%;height:100%;width:auto;max-width:none;transform:translate(-50%,-50%);
+  display:none;pointer-events:none;user-select:none;background:var(--char-edge);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 94%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 94%,transparent 100%);
+  mask-composite:intersect;
+}
+@media (max-aspect-ratio:3/4){
+  .vid{width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 6%,#000 94%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 6%,#000 94%,transparent 100%)}
+}
+.pin.has-video .vid{display:block}
+.pin.has-video .sauce,.pin.has-video .chicken,.pin.has-video .shadow{display:none}
+.pin.has-video .head{top:50%}
+.pin.has-video .head h2{font-size:clamp(40px,6vw,88px)}
+@keyframes jolt{
+  0%{transform:translate(0,0)}15%{transform:translate(-7px,5px)}30%{transform:translate(6px,-4px)}
+  45%{transform:translate(-4px,3px)}60%{transform:translate(3px,-2px)}80%{transform:translate(-1px,1px)}100%{transform:translate(0,0)}
+}
+.head{
+  position:absolute;z-index:2;left:0;right:0;top:clamp(88px,14vh,130px);text-align:center;
+  padding-left:var(--gutter-l);padding-right:var(--gutter-r);
+  display:flex;flex-direction:column;align-items:center;gap:12px;will-change:opacity,transform;
+}
+.head .eyebrow{color:var(--crust)}
+.head h2{font-size:clamp(46px,7vw,100px)}
+.head h2 em{font-style:normal;color:var(--sauce)}
+.sauce,.chicken{position:absolute;left:50%;top:0;display:block;pointer-events:none;user-select:none;will-change:transform}
+.sauce{top:auto;bottom:9%;width:min(96vw,780px);transform:translateX(-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.chicken{width:min(82vw,560px);filter:drop-shadow(0 24px 26px rgba(0,0,0,.5))}
+@media (min-width:761px){.chicken{width:min(40vw,560px)}}
+.shadow{position:absolute;left:50%;top:0;border-radius:50%;opacity:0;pointer-events:none;will-change:transform,opacity;
+  background:radial-gradient(closest-side,rgba(40,6,0,.75),rgba(40,6,0,.35) 55%,transparent)}
+canvas.splash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dark{position:absolute;inset:0;z-index:2;background:var(--ink);opacity:0;pointer-events:none}
+.splats{position:absolute;inset:0;z-index:3;pointer-events:none}
+.splat{position:absolute;width:var(--w);transform:translateY(var(--drip,0px)) rotate(var(--r)) scaleX(var(--f,1))}
+.splat img{display:block;width:100%;opacity:0;transform:scale(.3);transform-origin:50% 38%;
+  transition:opacity .1s linear,transform .2s cubic-bezier(.15,.85,.3,1)}
+.splat.on img{opacity:1;transform:scale(1)}
+.punch{
+  position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.1em;
+  padding-left:var(--gutter-l);padding-right:var(--gutter-r);
+  font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.92;pointer-events:none;
+}
+.punch p{margin:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.24em}
+.punch span{display:inline-block;opacity:0;will-change:opacity,transform}
+.punch .l1,.punch .l2{font-size:clamp(34px,7vw,96px);color:var(--cream)}
+.punch .l3{font-size:clamp(78px,19vw,260px);font-weight:900;color:var(--sauce);text-shadow:0 0 60px rgba(255,90,31,.35)}
+.punch .sign{margin-top:.9em;font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--muted);opacity:0}
+.hint{
+  position:absolute;z-index:5;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+}
+.hint i{width:2px;height:26px;background:linear-gradient(var(--sauce),transparent);animation:drip 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(.2);opacity:0}40%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- menú ---------- */
+.menu{background:var(--peach);color:var(--ink);padding-block:88px 96px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(54px,9vw,120px)}
+.menu .sec-head h2 em{font-style:normal;color:var(--sauce-deep)}
+.sec-head p{margin:0;max-width:34ch;font-size:18px}
+.menu .eyebrow{color:var(--sauce-deep);margin-bottom:12px}
+.dishes{display:grid;gap:20px}
+@media (min-width:760px){.dishes{grid-template-columns:1fr 1fr}}
+/* el especial ocupa las dos columnas: foto a la izquierda, texto a la derecha */
+.dish.wide{grid-column:1 / -1;box-shadow:0 0 0 2px var(--sauce-deep),0 18px 40px -24px rgba(120,40,0,.45)}
+@media (min-width:760px){
+  .dish.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
+  .dish.wide .dish-pic{aspect-ratio:auto;min-height:320px}
+  .dish.wide .dish-body{justify-content:center;padding:32px 36px}
+  .dish.wide h3{font-size:clamp(40px,5vw,64px)}
+}
+.dish.wide .dish-tag{background:var(--sauce-deep)}
+.dish{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;background:var(--cream);border-radius:22px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(6,2,1,.08),0 18px 40px -24px rgba(120,40,0,.45);min-width:0;
+}
+.dish-pic{position:relative;aspect-ratio:16/10;max-width:100%;min-width:0;display:grid;place-items:center;
+  background:radial-gradient(80% 90% at 50% 60%,#ffcfa8,var(--peach-2))}
+/* la foto se acomoda en un marco fijo (82% x 84%) sin importar su forma, así nunca ensancha la tarjeta */
+.dish-pic img{position:absolute;left:9%;top:8%;width:82%;height:84%;max-width:none;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(90,30,0,.35))}
+.dish-pic.todo{border-bottom:2px dashed rgba(179,51,10,.35)}
+.dish-pic .todo-note{font-size:14px;font-weight:600;color:var(--sauce-deep);text-align:center;padding:16px;max-width:26ch}
+.dish-tag{position:absolute;left:16px;top:16px;background:var(--ink);color:var(--cream);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.dish-body{display:flex;flex-direction:column;gap:10px;padding:22px 24px 26px}
+.dish-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.dish h3{font-family:var(--display);font-weight:900;font-size:clamp(34px,4vw,46px);text-transform:uppercase;line-height:.9;margin:0}
+.price{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;color:var(--sauce-deep);text-align:right;line-height:1.1}
+.price small{display:block;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7a4a30}
+.dish .quip{margin:0;font-family:var(--display);font-weight:800;font-size:22px;line-height:1.05;text-transform:uppercase;color:var(--sauce-deep)}
+.dish .desc{margin:0;color:#4a2a1a}
+
+/* ---------- picante ---------- */
+.heat{padding-block:96px;background:radial-gradient(90% 70% at 50% 100%,#4a1607 0%,var(--char) 60%)}
+.heat .eyebrow{color:var(--crust);margin-bottom:12px}
+.heat h2 em{font-style:normal;color:var(--sauce)}
+.dial{display:grid;gap:28px;max-width:860px}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lvl{
+  min-height:64px;border-radius:14px;border:2px solid rgba(255,243,227,.18);background:rgba(255,243,227,.04);color:var(--cream);
+  font-family:var(--display);font-weight:900;font-size:clamp(26px,4vw,40px);cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.lvl:hover{border-color:var(--crust)}
+.lvl[aria-pressed="true"]{background:var(--sauce);border-color:var(--sauce);color:var(--ink)}
+.meter{height:14px;border-radius:999px;background:rgba(255,243,227,.1);overflow:hidden}
+.meter i{display:block;height:100%;width:60%;border-radius:inherit;background:linear-gradient(90deg,var(--crust),var(--sauce) 60%,#d81b0b);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.readout{display:grid;gap:8px;min-height:150px}
+.readout .name{font-family:var(--display);font-weight:900;font-size:clamp(46px,7vw,84px);line-height:.9;text-transform:uppercase;margin:0;color:var(--sauce)}
+.readout .line{margin:0;font-size:clamp(19px,2vw,24px);font-weight:600;max-width:40ch}
+.readout .note{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- acompañantes ---------- */
+.sides{background:var(--sauce-band);color:var(--cream);padding-block:88px 96px}
+.sides .eyebrow{color:var(--peach);margin-bottom:12px}
+.sides h2 em{font-style:normal;color:var(--crust)}
+
+/* ---------- postres ---------- */
+.sweets{background:var(--peach-2);color:var(--ink);padding-block:88px 96px}
+.sweets .eyebrow{color:var(--sauce-deep);margin-bottom:12px}
+.sweets h2 em{font-style:normal;color:var(--sauce-deep)}
+.sweets .dishes{gap:20px}
+@media (min-width:900px){.sweets .dishes{grid-template-columns:repeat(3,1fr)}}
+.sweets .dish-pic{background:radial-gradient(80% 90% at 50% 60%,#fff3e3,#ffe0c6)}
+.sweets .dish-body{min-width:0;padding:20px 20px 24px}
+.sweets .dish-top h3{min-width:0;overflow-wrap:anywhere}
+.sweets .dish h3{font-size:clamp(28px,2.4vw,34px)}
+.sweets .quip{font-size:20px}
+.board{display:grid;gap:0 56px}
+@media (min-width:820px){.board{grid-template-columns:1fr 1fr}}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding-block:18px;border-bottom:1px solid rgba(255,243,227,.25);min-width:0}
+.thumb{grid-row:1 / span 2;width:76px;height:76px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(closest-side,rgba(255,214,184,.32),rgba(255,214,184,.08))}
+.thumb img{max-width:88%;max-height:88%;filter:drop-shadow(0 8px 8px rgba(40,6,0,.35))}
+.thumb.todo{background:none;border:1.5px dashed rgba(255,243,227,.5);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.2;color:#ffe2cc;padding:6px}
+.row h3{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(22px,6.4vw,30px);text-transform:uppercase;line-height:1;min-width:0}
+.row .p{white-space:nowrap}
+.row .p{font-variant-numeric:tabular-nums;font-weight:700;align-self:center;color:var(--peach)}
+.row h3{grid-column:2}
+.row p{grid-column:2 / -1;margin:0;color:#ffe2cc}
+
+/* ---------- pie ---------- */
+.end{background:var(--ink);padding-block:88px calc(40px + env(safe-area-inset-bottom,0px))}
+.end-in{display:grid;gap:48px}
+.end h2{font-size:clamp(54px,10vw,140px)}
+.end h2 em{font-style:normal;color:var(--sauce)}
+.facts{display:grid;gap:28px}
+@media (min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
+.facts h3{margin:0 0 8px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--crust)}
+.facts p{margin:0;color:var(--muted)}
+.facts .tbd{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sauce)}
+.social{display:flex;gap:8px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,243,227,.3);text-decoration:none;font-weight:600}
+.social a:hover{box-shadow:inset 0 0 0 1px var(--crust);color:var(--crust)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;border-top:1px solid #2a140b;color:var(--muted);font-size:14px}
+.legal b{font-family:var(--display);font-size:26px;color:var(--cream);letter-spacing:.02em}
+.legal b span{color:var(--sauce)}
+
+/* ---------- menú hamburguesa (celular) ---------- */
+.burger{display:inline-flex;position:relative;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--cream);cursor:pointer;padding:0}
+.burger i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .2s ease}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:26px}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+@media (min-width:700px){.burger{display:none}}
+.top.menu-open{transform:none!important;background:var(--char-edge)}
+.sheet{position:fixed;inset:0;z-index:45;background:var(--char-edge);overflow-y:auto;
+  padding:calc(88px + env(safe-area-inset-top,0px)) var(--gutter-r) calc(32px + env(safe-area-inset-bottom,0px)) var(--gutter-l);
+  display:flex;flex-direction:column;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+.sheet.open{clip-path:inset(0 0 0 0)}
+.sheet nav{display:flex;flex-direction:column}
+.sheet nav a{font-family:var(--display);font-weight:900;font-size:clamp(32px,10vw,72px);line-height:1.02;text-transform:uppercase;text-decoration:none;
+  padding:4px 0;border-bottom:1px solid #2a140b;opacity:0;transform:translateY(26px);
+  transition:opacity .4s ease,transform .55s cubic-bezier(.2,.7,.2,1),color .2s ease;transition-delay:calc(var(--i) * 55ms + .18s)}
+.sheet nav a:hover,.sheet nav a:active{color:var(--sauce)}
+.sheet.open nav a{opacity:1;transform:none}
+.sheet .btn{margin-top:28px;align-self:flex-start;opacity:0;transition:opacity .4s ease .55s}
+.sheet.open .btn{opacity:1}
+.sheet small{margin-top:auto;padding-top:28px;color:var(--muted);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- salsa que gotea de la franja ---------- */
+.drips{position:relative;z-index:6;height:0;pointer-events:none}
+.drips i{position:absolute;top:-1px;left:var(--x);width:var(--w);height:var(--h);background:var(--sauce);border-radius:0 0 999px 999px;
+  transform-origin:top;animation:hang var(--s,5s) ease-in-out var(--o,0s) infinite alternate}
+.drips i::after{content:"";position:absolute;left:50%;bottom:calc(var(--w) * -.35);width:calc(var(--w) * 1.35);height:calc(var(--w) * 1.35);
+  transform:translateX(-50%);border-radius:50%;background:var(--sauce)}
+.drips::before{content:"";position:absolute;left:0;right:0;top:-1px;height:4px;background:var(--sauce)}
+@keyframes hang{from{transform:scaleY(1)}to{transform:scaleY(1.22)}}
+.rv-on [data-rv="drip"] i{transition:scale 1.5s cubic-bezier(.35,0,.3,1);transition-delay:calc(var(--n,0) * 120ms)}
+.rv-on [data-rv="drip"]:not(.in) i{scale:1 0}
+
+/* ---------- termómetro: la pechuga se calienta ---------- */
+.heat .wrap{display:grid}
+.heat .sec-head{order:0}
+.chick{order:1;position:relative;margin:0 auto 24px;width:min(78vw,340px);aspect-ratio:1;display:grid;place-items:center;--heat:3}
+.heat .dial{order:2}
+@media (min-width:900px){
+  .heat .wrap{grid-template-columns:minmax(0,1fr) minmax(300px,420px);column-gap:56px;align-items:center}
+  .heat .sec-head{grid-column:1 / -1}
+  .heat .dial{grid-column:1;grid-row:2}
+  .chick{grid-column:2;grid-row:2;width:100%;margin:0}
+}
+.chick-glow{position:absolute;inset:6%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,70,20,calc(var(--heat) * .13)),rgba(216,27,11,calc(var(--heat) * .06)) 55%,transparent 72%);
+  scale:calc(.62 + var(--heat) * .1);transition:scale .7s cubic-bezier(.2,.7,.2,1),background .7s ease}
+.chick-body{position:relative;width:86%;animation:floaty 4s ease-in-out infinite}
+.heat[data-l="5"] .chick-body{animation:floaty 4s ease-in-out infinite,shiver .14s linear infinite}
+.chick img{display:block;width:100%;
+  filter:saturate(calc(.85 + var(--heat) * .1)) brightness(calc(1.06 - var(--heat) * .03))
+    drop-shadow(0 0 calc(var(--heat) * 7px) rgba(255,60,10,calc(var(--heat) * .14))) drop-shadow(0 18px 18px rgba(0,0,0,.45));
+  transition:filter .7s ease}
+/* capa de salsa: una copia de la pechuga teñida de rojo encima; se nota más con cada nivel (funciona también abriendo el archivo con doble clic) */
+.chick .chick-sauce{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;
+  filter:sepia(1) saturate(7) hue-rotate(-28deg) brightness(.82);
+  opacity:calc((var(--heat) - 1) * .2);transition:opacity .7s ease}
+@keyframes floaty{50%{translate:0 -8px}}
+@keyframes shiver{25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
+.ember{position:absolute;left:var(--x);bottom:22%;width:var(--z,6px);height:var(--z,6px);border-radius:50%;
+  background:radial-gradient(circle,#ffd27a,#ff5a1f 60%,transparent 70%);opacity:0;transition:opacity .4s ease}
+.ember.on{opacity:1;animation:ember var(--d,2.6s) ease-in var(--t,0s) infinite}
+@keyframes ember{0%{transform:translate(0,0) scale(1);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx,10px),-190px) scale(.2);opacity:0}}
+.chick-tag{position:absolute;bottom:4%;left:50%;translate:-50% 0;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* ---------- cómo pedir ---------- */
+.order{background:var(--sauce);color:var(--ink);padding-block:88px 96px}
+.order .eyebrow{color:var(--ink);margin-bottom:12px}
+.order h2 em{font-style:normal;color:#4d0f00}
+.order .sec-head p{color:var(--ink)}
+.ways{display:grid;gap:16px}
+@media (min-width:820px){.ways{grid-template-columns:repeat(3,1fr)}}
+.way{background:var(--ink);color:var(--cream);border-radius:22px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px;min-width:0;
+  transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.way:hover{transform:translateY(-6px) rotate(-.6deg)}}
+.way svg{width:44px;height:44px;color:var(--sauce)}
+.way h3{margin:6px 0 0;font-family:var(--display);font-weight:900;font-size:36px;line-height:.95;text-transform:uppercase}
+.way p{margin:0;color:var(--muted)}
+.way .tbd{margin-top:auto;padding-top:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sauce)}
+.order-cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.order-cta .btn{background:var(--ink);color:var(--cream);min-height:56px;padding:0 28px;font-size:17px;gap:10px}
+.order-cta .btn:hover{background:#2a140b}
+.order-cta .btn svg{width:20px;height:20px}
+.order-cta span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- pie: mapa, horario, WhatsApp ---------- */
+.map{position:relative;height:150px;border-radius:16px;overflow:hidden;margin:4px 0 12px;background:#140904;border:1px dashed rgba(255,243,227,.25)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map{height:190px}
+.map text{font-family:var(--body);font-weight:700;letter-spacing:.14em;fill:#7a5440}
+.map .road-label{font-size:7px;fill:#8f6650}
+.map .zone{font-size:10px;fill:#5e3d2c;letter-spacing:.3em}
+.map .route{fill:none;stroke:var(--sauce);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:0;
+  transition:stroke-dashoffset 1.8s cubic-bezier(.5,0,.3,1) .4s}
+.map .route-start{fill:var(--cream)}
+.map .map-pin{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.7,.2,1) 1.9s,opacity .4s ease 1.9s}
+.map .ring{fill:none;stroke:var(--sauce);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.map .flag rect{fill:var(--sauce)}
+.map .flag text{fill:var(--ink);font-family:var(--display);font-weight:900;font-size:11px;letter-spacing:.04em}
+.rv-on .facts>div:not(.in) .map .route{stroke-dashoffset:100}
+.rv-on .facts>div:not(.in) .map .map-pin{transform:translateY(-26px);opacity:0}
+.place{margin:0;color:var(--cream);font-weight:600}
+.place small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.open-now{display:inline-flex;align-items:center;gap:8px;margin:2px 0 12px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;
+  background:rgba(255,243,227,.06);border:1px solid rgba(255,243,227,.14);color:var(--cream)}
+.open-now i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.open-now.is-open i{background:#3ccf74;box-shadow:0 0 0 0 rgba(60,207,116,.6);animation:live 1.8s ease-out infinite}
+.open-now.is-closed i{background:var(--sauce)}
+@keyframes live{70%,100%{box-shadow:0 0 0 9px rgba(60,207,116,0)}}
+.hours li.today{color:var(--cream);font-weight:700}
+.hours li.today span:first-child::before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 2px 0;border-radius:50%;background:var(--sauce)}
+.legal small{flex-basis:100%;font-size:12px;color:#8a6a58}
+@keyframes ping{to{transform:scale(3);opacity:0}}
+.map b{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hours{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding-bottom:6px;border-bottom:1px solid #2a140b;color:var(--muted)}
+.hours li span:last-child{font-variant-numeric:tabular-nums;color:var(--cream)}
+.btn.wa{margin:4px 0 14px;gap:10px}
+.btn.wa svg{width:20px;height:20px}
+
+/* ---------- sonido del splash ---------- */
+.snd{position:absolute;z-index:6;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,243,227,.25);
+  background:rgba(6,2,1,.55);color:var(--cream);font:600 13px var(--body);cursor:pointer;backdrop-filter:blur(6px);transition:border-color .2s ease,color .2s ease}
+.snd:hover{border-color:var(--crust)}
+.snd svg{width:18px;height:18px}
+.snd .on{display:none}
+.snd[aria-pressed="true"]{color:var(--sauce);border-color:var(--sauce)}
+.snd[aria-pressed="true"] .on{display:block}
+.snd[aria-pressed="true"] .off{display:none}
+
+/* ---------- cursor de salsa (solo mouse) ---------- */
+html.saucy,html.saucy body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='28' viewBox='0 0 22 28'%3E%3Cpath d='M11 2C11 2 3 12 3 18a8 8 0 0 0 16 0C19 12 11 2 11 2Z' fill='%23ff5a1f' stroke='%23060201' stroke-width='1.6'/%3E%3Cellipse cx='8' cy='17' rx='2' ry='3' fill='%23fff3e3' opacity='.6'/%3E%3C/svg%3E") 11 2,auto}
+html.saucy a,html.saucy button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='34' viewBox='0 0 28 34'%3E%3Cpath d='M14 2C14 2 3 15 3 22a11 11 0 0 0 22 0C25 15 14 2 14 2Z' fill='%23f4b860' stroke='%23060201' stroke-width='1.8'/%3E%3Cellipse cx='10' cy='21' rx='2.5' ry='4' fill='%23fff3e3' opacity='.6'/%3E%3C/svg%3E") 14 2,pointer}
+.trail{position:fixed;inset:0;z-index:95;pointer-events:none;width:100%;height:100%}
+
+/* ---------- animaciones al bajar ----------
+   JS pone html.rv-on y data-rv="tipo" en cada pieza; cuando entra en pantalla recibe .in.
+   Se usan translate/scale/rotate (propiedades sueltas) para no chocar con los efectos de hover, que usan transform. */
+.rv-on [data-rv]{--rvd:calc(min(var(--i,0),6) * 90ms);
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--rvd),translate .8s cubic-bezier(.2,.7,.2,1) var(--rvd),scale .8s cubic-bezier(.2,.7,.2,1) var(--rvd),rotate .8s cubic-bezier(.2,.7,.2,1) var(--rvd),
+    transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,background .2s ease,border-color .2s ease,color .2s ease}
+.rv-on [data-rv="up"]:not(.in){opacity:0;translate:0 28px}
+.rv-on [data-rv="card"]:not(.in){opacity:0;translate:0 56px}
+.rv-on [data-rv="card"] .dish-pic img{transition:scale 1.1s cubic-bezier(.2,.7,.2,1) calc(min(var(--i,0),6) * 90ms + .1s)}
+.rv-on [data-rv="card"]:not(.in) .dish-pic img{scale:1.18}
+.rv-on [data-rv="tilt"]:not(.in){opacity:0;translate:0 64px;rotate:-4deg}
+.rv-on [data-rv="tilt"]:nth-child(even):not(.in){rotate:4deg}
+.rv-on [data-rv="row"]:not(.in){opacity:0;translate:-36px 0}
+.rv-on [data-rv="row"] .thumb img{transition:scale .7s cubic-bezier(.2,.7,.2,1) calc(min(var(--i,0),6) * 90ms + .15s),rotate .7s cubic-bezier(.2,.7,.2,1) calc(min(var(--i,0),6) * 90ms + .15s)}
+.rv-on [data-rv="row"]:not(.in) .thumb img{scale:.4;rotate:-25deg}
+.rv-on [data-rv="pop"]:not(.in){opacity:0;scale:.6}
+.rv-on [data-rv="meter"]:not(.in) i{width:0!important}
+.rv-on [data-rv="meter"].in:not(.settled) i{transition:width 1.3s cubic-bezier(.2,.8,.2,1) .35s}
+/* titulares: cada palabra sube desde atrás de una línea invisible */
+.rv-on [data-rv="words"]{transition:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.16em .04em .08em;margin:-.16em -.04em -.08em}
+.w>span{display:inline-block}
+.rv-on [data-rv="words"] .w>span{transition:translate .85s cubic-bezier(.2,.75,.15,1) calc(var(--i,0) * 70ms)}
+.rv-on [data-rv="words"]:not(.in) .w>span{translate:0 115%}
+
+/* menú y postres: la foto reacciona al pasar el mouse o tocar */
+.dish{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
+.dish-pic img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){
+  .dish:hover{transform:translateY(-6px);box-shadow:0 1px 0 rgba(6,2,1,.08),0 30px 50px -26px rgba(120,40,0,.6)}
+  .dish:hover .dish-pic img{transform:translateY(-10px) rotate(-3deg) scale(1.06)}
+}
+.dish:active .dish-pic img{transform:rotate(-2deg) scale(1.05)}
+
+/* picante: pulso, temblor y "infierno" */
+.lvl{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
+.lvl:active{transform:scale(.93)}
+.meter{transition:box-shadow .4s ease}
+.meter.pulse{animation:mglow .7s ease-out}
+.meter.pulse i{animation:mbright .7s ease-out}
+@keyframes mglow{30%{box-shadow:0 0 0 3px rgba(255,90,31,.25),0 0 28px rgba(255,90,31,.55)}}
+@keyframes mbright{30%{filter:brightness(1.5) saturate(1.3)}}
+.readout .swap{animation:swap .4s cubic-bezier(.2,.7,.2,1)}
+.readout .name.hot{animation:swap .4s cubic-bezier(.2,.7,.2,1),shake .5s .15s linear}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}}
+@keyframes shake{20%{transform:translateX(-6px) rotate(-1deg)}40%{transform:translateX(5px) rotate(1deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.heat{position:relative}
+.heat::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(70% 60% at 50% 100%,rgba(216,27,11,.55),rgba(216,27,11,0) 70%)}
+.heat.inferno::after{animation:flame 1.1s ease-out}
+.heat.inferno .dial{animation:jolt .4s linear}
+@keyframes flame{25%{opacity:1}}
+
+/* botón flotante "Pedí ahora" (solo celular) */
+/* botonera flotante: subir, WhatsApp y Pedí ahora (celular y computadora) */
+.dock{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.dock>*{pointer-events:auto;opacity:0;transform:translateY(40px) scale(.7);
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .3s ease,background .2s ease,box-shadow .2s ease}
+.dock.show>*{opacity:1;transform:none}
+.dock.show>:nth-child(2){transition-delay:.07s,.07s,0s,0s}
+.dock.show>:nth-child(3){transition-delay:.14s,.14s,0s,0s}
+.dock.show:not(.far) .up{opacity:0;transform:translateY(20px) scale(.6);pointer-events:none}
+.dock-btn{position:relative;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  color:var(--cream);background:var(--ink);box-shadow:0 0 0 2px rgba(255,243,227,.16),0 10px 24px -8px rgba(0,0,0,.6)}
+.dock-btn:hover{background:#2a140b}
+.dock-btn svg{width:22px;height:22px}
+.dock-btn.wa{background:#1d9e50;color:#fff}
+.dock-btn.wa:hover{background:#17863f}
+.dock-btn.wa::after{content:"";position:absolute;inset:0;border-radius:50%;animation:wa-ring 2.6s ease-out infinite}
+@keyframes wa-ring{0%{box-shadow:0 0 0 0 rgba(29,158,80,.55)}70%,100%{box-shadow:0 0 0 16px rgba(29,158,80,0)}}
+.dock-cta{min-height:52px;padding:0 22px;gap:8px;box-shadow:0 0 0 2px var(--ink),0 12px 30px -8px rgba(255,90,31,.65)}
+.dock-cta svg{width:18px;height:18px}
+.dock-cta:hover{box-shadow:0 0 0 2px var(--ink),0 16px 34px -8px rgba(255,90,31,.85)}
+.tip{position:absolute;right:calc(100% + 10px);top:50%;translate:0 -50%;white-space:nowrap;pointer-events:none;
+  background:var(--ink);color:var(--cream);font:600 13px/1 var(--body);padding:8px 10px;border-radius:8px;opacity:0;transition:opacity .2s ease,translate .2s ease}
+@media (hover:hover){.dock-btn:hover .tip,.dock-btn:focus-visible .tip{opacity:1;translate:-4px -50%}}
+.end{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- telón de carga ---------- */
+/* Solo la primera vez por sesión: html.loading lo muestra; al terminar sube como telón y aparece la portada. */
+html.loading{overflow:hidden}
+.curtain{
+  position:fixed;inset:0;z-index:100;background:var(--char-edge);color:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .9s cubic-bezier(.7,0,.2,1);will-change:transform;
+}
+html:not(.loading) .curtain{display:none}
+.curtain.up{transform:translateY(-112%)}
+.curtain-edge{position:absolute;left:0;right:0;top:100%;height:70px;display:block;width:100%;fill:var(--char-edge)}
+.ld{position:relative;display:inline-block;font-family:var(--display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(84px,22vw,220px);line-height:.85;letter-spacing:.02em;
+  animation:ld-in .5s cubic-bezier(.2,.7,.2,1) both}
+.ld span{color:var(--sauce)}
+.ld i{position:absolute;top:92%;width:var(--w);height:var(--h);left:var(--x);
+  background:var(--sauce);border-radius:2px 2px 999px 999px;transform-origin:top;transform:scaleY(0);
+  animation:ld-drip var(--d,1.3s) cubic-bezier(.4,0,.7,1) var(--delay,0s) both}
+.ld i::after{content:"";position:absolute;left:50%;bottom:-6px;width:calc(var(--w) * 1.2);height:calc(var(--w) * 1.2);margin-left:calc(var(--w) * -.6);
+  border-radius:50%;background:var(--sauce)}
+.ld b{position:absolute;left:var(--x);top:92%;width:var(--w);height:var(--w);border-radius:50%;background:var(--sauce);
+  opacity:0;animation:ld-drop 1.1s cubic-bezier(.5,0,1,1) var(--delay,.9s) both}
+.curtain small{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;
+  font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);animation:ld-in .6s .4s both}
+@keyframes ld-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ld-drip{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ld-drop{0%{opacity:0;transform:translateY(var(--h))}15%{opacity:1}100%{opacity:1;transform:translateY(calc(var(--h) + 60vh))}}
+/* la portada entra cuando el telón sube */
+html.loading .hero-copy>*{opacity:0}
+html.ready .hero-copy>*{animation:rise .75s cubic-bezier(.2,.7,.2,1) both}
+html.ready .hero-copy>:nth-child(1){animation-delay:.15s}
+html.ready .hero-copy>:nth-child(2){animation-delay:.25s}
+html.ready .hero-copy>:nth-child(3){animation-delay:.4s}
+html.ready .hero-copy>:nth-child(4){animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hint i,.world.jolt,.ticker-track{animation:none}
+  .splat img,.meter i,.top{transition:none}
+  .curtain{transition:opacity .3s linear}
+  .curtain.up{transform:none;opacity:0}
+  .ld,.ld i,.ld b,.curtain small{animation:none;transform:none;opacity:1}
+  html.ready .hero-copy>*{animation:none;opacity:1}
+  .dish,.dish-pic img,.dock>*,.way,.sheet,.sheet nav a,.sheet .btn{transition:none}
+  .dock-btn.wa::after,.drips i,.chick-body,.heat[data-l="5"] .chick-body,.ember.on,.map .pin-dot::after{animation:none}
+  .ember.on{opacity:.8}
+  .map .ring,.open-now.is-open i{animation:none}
+  .map .route,.map .map-pin{transition:none}
+  .meter.pulse,.meter.pulse i,.readout .swap,.readout .name.hot,.heat.inferno::after,.heat.inferno .dial{animation:none}
+}
+</style>
+
+</head>
+<body>
+<!-- body -->
+<script>
+try{ if(sessionStorage.getItem('brava-telon')!=='1') document.documentElement.classList.add('loading'); }
+catch(e){ document.documentElement.classList.add('loading'); }
+</script>
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="ld">Bra<span>va</span>
+    <i style="--x:9%;--w:7px;--h:52px;--delay:.15s;--d:1.2s"></i>
+    <i style="--x:27%;--w:11px;--h:96px;--delay:.05s;--d:1.5s"></i>
+    <i style="--x:46%;--w:6px;--h:38px;--delay:.35s;--d:1s"></i>
+    <i style="--x:63%;--w:13px;--h:120px;--delay:0s;--d:1.7s"></i>
+    <i style="--x:84%;--w:8px;--h:70px;--delay:.25s;--d:1.3s"></i>
+    <b style="--x:63%;--w:13px;--h:120px;--delay:1.1s"></b>
+  </div>
+  <svg class="curtain-edge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1200V8C1170 8 1160 54 1130 54S1090 8 1060 8 1030 40 1000 40 960 8 930 8 900 62 860 62 820 8 780 8 750 30 720 30 690 8 650 8 620 48 580 48 540 8 500 8 470 36 440 36 410 8 370 8 340 58 300 58 260 8 220 8 190 26 160 26 130 8 90 8 60 44 30 44 10 8 0 8Z"/>
+  </svg>
+  <small>Preparando la salsa</small>
+</div>
+
+<div class="dock" id="fab">
+  <button class="dock-btn up" id="to-top" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="tip">Volver arriba</span></button>
+  <a class="dock-btn wa" href="https://wa.me/50583365872?text=Hola%2C%20vi%20el%20sitio%20de%20Brava%20y%20me%20interesa" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp al 8336-5872"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.3-1.8-1-1 .8a3.7 3.7 0 0 1-2.4-2.4l.8-1-1-1.8L9 9.5Z" fill="currentColor" stroke="none"/></svg><span class="tip">WhatsApp · 8336-5872</span></a>
+  <a class="btn dock-cta" href="#pedir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 8.5A4 4 0 0 1 8 11.5c0-1.6.7-2.7 1.6-3.6.2 1.3.8 2.1 1.7 2.6C11 8 11 5.5 12 3Z"/><path d="M6 15.5A6 6 0 0 0 18 15.5"/></svg>Pedí ahora</a>
+</div>
+
+<header class="top band" id="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#inicio">Bra<span>va</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a class="links" href="#menu">Menú</a>
+      <a class="links" href="#picante">Picante</a>
+      <a class="links" href="#postres">Postres</a>
+      <a class="links" href="#ubicacion">Ubicación</a>
+      <a class="btn" href="#pedir">Pedir</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+    </nav>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Menú del sitio">
+    <a href="#menu" style="--i:0">Menú</a>
+    <a href="#picante" style="--i:1">Picante</a>
+    <a href="#acompanantes" style="--i:2">Acompañantes</a>
+    <a href="#postres" style="--i:3">Postres</a>
+    <a href="#pedir" style="--i:4">Cómo pedir</a>
+    <a href="#ubicacion" style="--i:5">Ubicación</a>
+  </nav>
+  <a class="btn" href="#pedir">Pedí ahora</a>
+  <small>Brava · Pollo Buffalo</small>
+</div>
+
+<section class="hero band" id="inicio">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><b>Brava</b> · Pollo Buffalo</p>
+      <h1 class="display">Crujiente por fuera. <em>Peligrosa por dentro.</em></h1>
+      <p class="lead">Pechuga empanizada y bañada en salsa buffalo. Aquí se come con las manos, y a nadie le importa cómo quedan tus dedos.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#menu">Ver el menú</a>
+        <a class="btn ghost" href="#picante">Elegí tu picante</a>
+      </div>
+    </div>
+  </div>
+  <img class="hero-photo" src="img/portada.webp" alt="Bandeja Brava con dos pechugas bañadas en salsa buffalo, papas fritas y cuatro salsas">
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Crujiente ★ Picante ★ Sin cubiertos ★ Sin culpa ★ Sin compartir ★</span>
+    <span>Crujiente ★ Picante ★ Sin cubiertos ★ Sin culpa ★ Sin compartir ★</span>
+  </div>
+</div>
+<div class="drips" aria-hidden="true">
+  <i style="--x:6%;--w:12px;--h:34px;--s:5s;--n:2"></i>
+  <i style="--x:17%;--w:7px;--h:58px;--s:6.5s;--o:-2s;--n:0"></i>
+  <i style="--x:31%;--w:15px;--h:26px;--s:4.5s;--o:-1s;--n:4"></i>
+  <i style="--x:44%;--w:9px;--h:72px;--s:7s;--o:-3s;--n:1"></i>
+  <i style="--x:58%;--w:13px;--h:40px;--s:5.5s;--n:5"></i>
+  <i style="--x:69%;--w:6px;--h:52px;--s:6s;--o:-1.5s;--n:3"></i>
+  <i style="--x:81%;--w:16px;--h:30px;--s:4.8s;--o:-2.5s;--n:6"></i>
+  <i style="--x:92%;--w:8px;--h:64px;--s:6.8s;--o:-.5s;--n:2"></i>
+</div>
+
+<section class="scene" id="scene" aria-label="Animación: la pechuga cae sobre la salsa buffalo">
+  <div class="pin" id="pin">
+    <div class="world" id="world">
+      <div class="head" id="head">
+        <p class="eyebrow">La prueba</p>
+        <h2 class="display">Ahora, <em>mirala caer.</em></h2>
+      </div>
+      <video class="vid" id="vid" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+      <img class="sauce" id="sauce" src="img/salsa.webp" alt="Charco de salsa buffalo">
+      <div class="shadow" id="shadow" aria-hidden="true"></div>
+      <img class="chicken" id="chicken" src="img/pechuga.webp" alt="Pechuga de pollo empanizada">
+      <canvas class="splash" id="splash" aria-hidden="true"></canvas>
+    </div>
+    <div class="dark" id="dark"></div>
+    <div class="splats" id="splats" aria-hidden="true">
+      <!-- data-t: cuánto después del golpe aparece cada mancha (en progreso de la escena) -->
+      <div class="splat" data-t="0"    data-drip="46" style="left:-2%;top:6%;--w:clamp(150px,30vw,360px);--r:-10deg"><img src="img/mancha1.webp" alt=""></div>
+      <div class="splat" data-t=".012" data-drip="58" style="right:-1%;top:14%;--w:clamp(130px,26vw,320px);--r:14deg"><img src="img/mancha2.webp" alt=""></div>
+      <div class="splat" data-t=".026" data-drip="40" style="left:6%;top:60%;--w:clamp(120px,22vw,280px);--r:6deg;--f:-1"><img src="img/mancha3.webp" alt=""></div>
+      <div class="splat" data-t=".04"  data-drip="52" style="right:8%;top:56%;--w:clamp(120px,22vw,290px);--r:-8deg"><img src="img/mancha4.webp" alt=""></div>
+      <div class="splat" data-t=".055" data-drip="34" style="left:38%;top:-3%;--w:clamp(90px,15vw,200px);--r:20deg;--f:-1"><img src="img/mancha2.webp" alt=""></div>
+      <div class="splat" data-t=".07"  data-drip="30" style="right:34%;top:36%;--w:clamp(70px,11vw,150px);--r:-16deg"><img src="img/mancha1.webp" alt=""></div>
+    </div>
+    <div class="punch" aria-live="polite">
+      <p class="l1"><span>Es</span><span>tan</span><span>rica</span><span>que</span></p>
+      <p class="l2"><span>tu</span><span>mujer</span><span>se</span><span>pondrá</span></p>
+      <p class="l3"><span>celosa.</span></p>
+      <p class="sign" id="sign">Brava · Pollo Buffalo</p>
+    </div>
+    <div class="hint" id="hint"><span>Bajá</span><i></i></div>
+    <button class="snd" id="snd" type="button" aria-pressed="false" title="Sonido del splash"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Sonido</span></button>
+  </div>
+</section>
+
+<section class="menu band" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">El menú</p>
+        <h2 class="display">Pedí sin <em>vergüenza.</em></h2>
+      </div>
+      <p>Cinco opciones y ninguna es light. Todas llevan salsa buffalo de la casa, en el nivel de picante que aguantés.</p>
+    </div>
+    <div class="dishes">
+      <article class="dish">
+        <div class="dish-pic"><span class="dish-tag">La original</span><img src="img/menu-brava.webp" alt="La Brava: pechuga empanizada bañada en salsa buffalo, con apio y ranch"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>La Brava</h3><p class="price">C$ 190</p></div>
+          <p class="quip">La que empezó todo. Y la que va a terminar con tu dieta.</p>
+          <p class="desc">Pechuga entera empanizada, bañada en buffalo de la casa, con apio y aderezo ranch para disimular.</p>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-pic"><span class="dish-tag">Sándwich</span><img src="img/menu-celosa.webp" alt="La Celosa: sándwich de pechuga buffalo con cheddar y pepinillos"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>La Celosa</h3><p class="price">C$ 170</p></div>
+          <p class="quip">Ella no tiene por qué enterarse.</p>
+          <p class="desc">Pechuga brava en pan brioche tostado, cheddar derretido, pepinillos y salsa de la casa que se escurre.</p>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-pic"><span class="dish-tag">Para mojar</span><img src="img/menu-ex.webp" alt="La Ex: tiras de pollo empanizado con salsa buffalo y ranch"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>La Ex</h3><p class="price">C$ 160</p></div>
+          <p class="quip">Siempre volvés. Esta vez sí vale la pena.</p>
+          <p class="desc">Tiras crujientes de pechuga para mojar en todas las salsas que quieras. Nadie te juzga.</p>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-pic"><span class="dish-tag">Combo</span><img src="img/menu-sin-culpa.webp" alt="Sin Culpa: sándwich de pollo buffalo, papas y limonada"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Sin Culpa</h3><p class="price">C$ 240<small>combo con bebida</small></p></div>
+          <p class="quip">Para los que nunca se conforman con una.</p>
+          <p class="desc">La Brava o La Celosa, papas bravas y una bebida. Mañana empezás el gimnasio.</p>
+        </div>
+      </article>
+      <article class="dish wide">
+        <div class="dish-pic"><span class="dish-tag">El especial</span><img src="img/menu-chorizaso.webp" alt="El Chorizaso: pechuga brava con chorizo asado y queso derretido en bandeja de cartón"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>El Chorizaso</h3><p class="price">C$ 220</p></div>
+          <p class="quip">A toda brava le gusta su chorizaso.</p>
+          <p class="desc">Pechuga brava con chorizo asado encima, queso derretido y doble salsa de la casa. No es para compartir, y lo sabés.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="heat band" id="picante">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Elegí tu picante</p>
+        <h2 class="display">¿Qué tan <em>valiente</em> sos?</h2>
+      </div>
+      <p>Cinco niveles de salsa. Tocá uno y te decimos en qué te estás metiendo.</p>
+    </div>
+    <div class="dial">
+      <div class="levels" role="group" aria-label="Nivel de picante">
+        <button class="lvl" type="button" id="lvl-1" data-l="1" aria-pressed="false">1</button>
+        <button class="lvl" type="button" id="lvl-2" data-l="2" aria-pressed="false">2</button>
+        <button class="lvl" type="button" id="lvl-3" data-l="3" aria-pressed="true">3</button>
+        <button class="lvl" type="button" id="lvl-4" data-l="4" aria-pressed="false">4</button>
+        <button class="lvl" type="button" id="lvl-5" data-l="5" aria-pressed="false">5</button>
+      </div>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <div class="readout" aria-live="polite">
+        <p class="name" id="heat-name">Brava</p>
+        <p class="line" id="heat-line">Aquí ya se te sube el color. Y no es por nosotros.</p>
+        <p class="note" id="heat-note">La de la casa. La que pide casi todo el mundo.</p>
+      </div>
+    </div>
+    <figure class="chick" aria-hidden="true">
+      <div class="chick-glow"></div>
+      <div class="chick-body"><img src="img/pechuga.webp" alt=""><img class="chick-sauce" src="img/pechuga.webp" alt=""></div>
+      <span class="ember" style="--x:30%;--z:6px;--d:2.4s;--t:0s;--dx:-14px"></span><span class="ember" style="--x:64%;--z:8px;--d:2.8s;--t:0.6s;--dx:12px"></span><span class="ember" style="--x:46%;--z:5px;--d:2.2s;--t:1.1s;--dx:-6px"></span><span class="ember" style="--x:72%;--z:6px;--d:3s;--t:0.3s;--dx:18px"></span><span class="ember" style="--x:24%;--z:7px;--d:2.6s;--t:1.5s;--dx:-20px"></span><span class="ember" style="--x:56%;--z:9px;--d:3.2s;--t:0.9s;--dx:8px"></span><span class="ember" style="--x:38%;--z:5px;--d:2.3s;--t:1.9s;--dx:-10px"></span><span class="ember" style="--x:80%;--z:6px;--d:2.7s;--t:1.3s;--dx:22px"></span><span class="ember" style="--x:50%;--z:7px;--d:2.9s;--t:0.15s;--dx:0px"></span><span class="ember" style="--x:18%;--z:5px;--d:2.5s;--t:0.75s;--dx:-24px"></span>
+      <figcaption class="chick-tag" id="chick-tag">Nivel 3 · Brava</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sides band" id="acompanantes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Acompañantes y bebidas</p>
+        <h2 class="display">Lo que la acompaña <em>sin darle celos.</em></h2>
+      </div>
+    </div>
+    <div class="board">
+      <div class="row"><span class="thumb"><img src="img/papas.webp" alt="Papas Bravas en cono de papel"></span><h3>Papas Bravas</h3><span class="p">C$ 70</span><p>Con polvo buffalo. Las vas a defender como si fueran tuyas.</p></div>
+      <div class="row"><span class="thumb"><img src="img/aros.webp" alt="Aros de cebolla con salsas para mojar"></span><h3>Aros sin Compromiso</h3><span class="p">C$ 80</span><p>Aros de cebolla crujientes. Ninguno es para siempre.</p></div>
+      <div class="row"><span class="thumb"><img src="img/apio.webp" alt="Apio y zanahoria con aderezo ranch"></span><h3>Apio con Ranch</h3><span class="p">C$ 50</span><p>Para que digás que comiste verde.</p></div>
+      <div class="row"><span class="thumb"><img src="img/limonada.webp" alt="Limonada con hielo, limón y menta"></span><h3>Limonada Apagafuegos</h3><span class="p">C$ 45</span><p>Apaga el fuego. Un poco.</p></div>
+      <div class="row"><span class="thumb"><img src="img/malteada.webp" alt="Malteada de vainilla con crema batida"></span><h3>Malteada Arrepentida</h3><span class="p">C$ 95</span><p>Vainilla espesa, para cuando el nivel 5 fue mala idea.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sweets band" id="postres">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Postres</p>
+        <h2 class="display">Para que te <em>perdone.</em></h2>
+      </div>
+      <p>Algo dulce después del fuego. Llevale uno a casa y a lo mejor te deja entrar.</p>
+    </div>
+    <div class="dishes">
+      <article class="dish">
+        <div class="dish-pic"><span class="dish-tag">Caliente</span><img src="img/menu-reconciliacion.webp" alt="La Reconciliación: churros con azúcar y canela bañados en cajeta"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>La Reconciliación</h3><p class="price">C$ 90</p></div>
+          <p class="quip">Funciona mejor que pedir perdón.</p>
+          <p class="desc">Churros recién hechos con azúcar y canela, bañados en cajeta. Para compartir, esta vez sí.</p>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-pic"><span class="dish-tag">Frío</span><img src="img/menu-perdon.webp" alt="El Perdón: brownie con helado de vainilla y chocolate derretido"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>El Perdón</h3><p class="price">C$ 110</p></div>
+          <p class="quip">Chocolate: la única excusa que siempre pasa.</p>
+          <p class="desc">Brownie tibio con helado de vainilla y chocolate derretido encima. Apaga lo que dejó el nivel 5.</p>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-pic"><span class="dish-tag">Para dos</span><img src="img/menu-tentacion.webp" alt="La Última Tentación: rebanada de cheesecake de fresa con dos cucharas"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>La Última Tentación</h3><p class="price">C$ 120</p></div>
+          <p class="quip">Dijiste que ya no. Y aquí estás otra vez.</p>
+          <p class="desc">Cheesecake de fresa con galleta de mantequilla y mermelada de la casa. Dos cucharas, cero culpa.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="order band" id="pedir">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Cómo pedir</p>
+        <h2 class="display">¿Cómo la <em>querés?</em></h2>
+      </div>
+      <p>Para llevar, a domicilio o aquí mismo. Vos decidís dónde te manchás los dedos.</p>
+    </div>
+    <div class="ways">
+      <article class="way">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <h3>Pasá por ella</h3>
+        <p>Escribinos, te avisamos cuando esté lista y la recogés calientita.</p>
+        <span class="tbd">WhatsApp 8336-5872</span>
+      </article>
+      <article class="way">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3.5 17V9h9v8M12.5 11h4l3 3v3"/></svg>
+        <h3>Te la llevamos</h3>
+        <p>A domicilio, para cuando no querés ni levantarte del sillón.</p>
+        <span class="tbd">Delivery en todo Managua</span>
+      </article>
+      <article class="way">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10M4 14h6v7M20 21V10M14 21v-7h6"/><path d="M3 10h18"/></svg>
+        <h3>Comé aquí</h3>
+        <p>Mesa, servilletas de sobra y nadie te va a ver feo por chuparte los dedos.</p>
+        <span class="tbd">Altamira, Managua</span>
+      </article>
+    </div>
+    <div class="order-cta">
+      <a class="btn" href="https://wa.me/50583365872?text=Hola%2C%20vi%20el%20sitio%20de%20Brava%20y%20me%20interesa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>Pedí por WhatsApp</a>
+      <span>+505 8336-5872</span>
+    </div>
+  </div>
+</section>
+
+<footer class="end band" id="ubicacion">
+  <div class="wrap end-in">
+    <h2 class="display">Vení con hambre. <em>Salí con antojo.</em></h2>
+    <div class="facts">
+      <div><h3>Dónde</h3><div class="map" role="img" aria-label="Mapa ilustrado: Brava en Altamira, Managua"><svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="#1a0c06"><rect x="8" y="8" width="54" height="46" rx="3"/><rect x="78" y="8" width="70" height="46" rx="3"/><rect x="200" y="8" width="44" height="46" rx="3"/><rect x="258" y="8" width="50" height="46" rx="3"/>
+          <rect x="8" y="66" width="54" height="52" rx="3"/><rect x="200" y="66" width="44" height="52" rx="3"/><rect x="258" y="66" width="50" height="52" rx="3"/>
+          <rect x="8" y="132" width="54" height="60" rx="3"/><rect x="78" y="132" width="70" height="60" rx="3"/><rect x="200" y="132" width="44" height="60" rx="3"/><rect x="258" y="132" width="50" height="60" rx="3"/></g>
+        <rect x="78" y="66" width="70" height="52" rx="6" fill="#1f1308"/><g fill="#2b1a0c"><circle cx="92" cy="80" r="5"/><circle cx="108" cy="96" r="6"/><circle cx="130" cy="78" r="4"/><circle cx="136" cy="104" r="5"/><circle cx="96" cy="108" r="4"/></g>
+        <g stroke="#2a140b" stroke-width="8" fill="none" stroke-linecap="round"><path d="M-10 60H310"/><path d="M-10 125H310"/><path d="M70 -10V200"/><path d="M251 -10V200"/></g>
+        <path d="M178 -10 168 200" stroke="#3a1d0f" stroke-width="16"/><path d="M178 -10 168 200" stroke="#5c3018" stroke-width="1.2" stroke-dasharray="6 6"/>
+        <text class="road-label" transform="translate(186 150) rotate(-87)">CARRETERA A MASAYA</text>
+        <text class="zone" x="14" y="100">ALTAMIRA</text>
+        <path class="route" pathLength="100" d="M70 196V125H150V96"/><circle class="route-start" cx="70" cy="186" r="3.5"/>
+        <g class="map-pin"><circle class="ring" cx="150" cy="92" r="5"/><circle cx="150" cy="92" r="6" fill="#ff5a1f" stroke="#060201" stroke-width="2"/>
+          <g class="flag"><rect x="96" y="72" width="46" height="17" rx="4"/><text x="119" y="84.5" text-anchor="middle">BRAVA</text></g></g>
+      </svg></div><p class="place">Altamira, Managua<small>Delivery en todo Managua</small></p></div>
+      <div><h3>Cuándo</h3><p class="open-now" id="open-now" aria-live="polite"><i></i><span>Horario</span></p><ul class="hours" id="hours"><li data-days="1,2,3,4" data-open="11" data-close="22"><span>Lunes a jueves</span><span>11 a.m. – 10 p.m.</span></li><li data-days="5,6" data-open="11" data-close="23"><span>Viernes y sábado</span><span>11 a.m. – 11 p.m.</span></li><li data-days="0" data-open="12" data-close="21"><span>Domingo</span><span>12 p.m. – 9 p.m.</span></li></ul></div>
+      <div><h3>Escribinos</h3><a class="btn wa" href="https://wa.me/50583365872?text=Hola%2C%20vi%20el%20sitio%20de%20Brava%20y%20me%20interesa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>WhatsApp</a><div class="social"><a href="#ubicacion">Instagram</a><a href="#ubicacion">TikTok</a></div><span class="tbd">+505 8336-5872 · Redes por definir</span></div>
+    </div>
+    <div class="legal">
+      <b>Bra<span>va</span></b>
+      <span>© 2026 Brava. Hecha para mancharte los dedos.</span>
+      <small>Brava es una marca de muestra creada para portafolio: el local, los precios y el horario son ilustrativos.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- barra superior: se esconde al bajar, vuelve al subir ---------- */
+(() => {
+  const bar = document.getElementById('top');
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    bar.classList.toggle('solid', y > 40);
+    bar.classList.toggle('away', y > last && y > 200);
+    last = y;
+  }, { passive: true });
+})();
+
+/* ---------- elige tu picante ---------- */
+(() => {
+  const levels = {
+    1: ['Suave', 'Para tu primera cita.', 'Sabe a buffalo, sin sustos.'],
+    2: ['Clásica', 'La de toda la vida. Y todavía no te aburre.', 'Buffalo tradicional, con mantequilla.'],
+    3: ['Brava', 'Aquí ya se te sube el color. Y no es por nosotros.', 'La de la casa. La que pide casi todo el mundo.'],
+    4: ['Diabla', 'Firmá aquí que no nos vas a demandar.', 'Lleva chile habanero. Tené la limonada cerca.'],
+    5: ['Infierno', 'No la pidás para impresionar a nadie. Igual vas a llorar enfrente de alguien.', 'Solo para valientes, o para gente que perdió una apuesta.']
+  };
+  const btns = [...document.querySelectorAll('.lvl')];
+  const meter = document.getElementById('meter');
+  const nm = document.getElementById('heat-name'), ln = document.getElementById('heat-line'), nt = document.getElementById('heat-note');
+  const bar = meter.parentElement, heat = document.getElementById('picante');
+  const chick = heat.querySelector('.chick'), tag = document.getElementById('chick-tag'), embers = [...heat.querySelectorAll('.ember')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  function pick(l, user) {
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === String(l))));
+    meter.style.width = (l * 20) + '%';
+    [nm.textContent, ln.textContent, nt.textContent] = levels[l];
+    heat.dataset.l = l; chick.style.setProperty('--heat', l);
+    tag.textContent = 'Nivel ' + l + ' · ' + levels[l][0];
+    embers.forEach((e, i) => e.classList.toggle('on', i < l * 2));
+    if (!user || still) return;
+    bar.classList.add('settled');
+    replay(bar, 'pulse');
+    nm.classList.remove('swap', 'hot'); void nm.offsetWidth; nm.classList.add(l >= 4 ? 'hot' : 'swap');
+    replay(ln, 'swap'); replay(nt, 'swap');
+    heat.classList.remove('inferno');
+    if (l === 5) { void heat.offsetWidth; heat.classList.add('inferno'); }
+  }
+  btns.forEach(b => b.addEventListener('click', () => pick(+b.dataset.l, true)));
+  pick(3);
+})();
+
+/* ---------- la caída ---------- */
+(() => {
+  const $ = id => document.getElementById(id);
+  const scene = $('scene'), pin = $('pin'), world = $('world'), head = $('head'), hint = $('hint');
+  const shadow = $('shadow');
+  const sauce = $('sauce'), chicken = $('chicken'), dark = $('dark'), splatLayer = $('splats'), sign = $('sign');
+  const vid = $('vid');
+  const canvas = $('splash'), ctx = canvas.getContext('2d');
+  const words = [...document.querySelectorAll('.punch span')];
+  const splats = [...document.querySelectorAll('.splat')].map(el => ({ el, dt: +el.dataset.t, drip: +el.dataset.drip, on: false }));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* El video corre del progreso VID.start al VID.end; el golpe en la salsa está en VID.hitAt segundos.
+     Mientras el video no esté listo (o si falla), se usa la animación de pechuga + salsa con IMPACT = .42. */
+  const VID = { src: 'video/caida-scroll.mp4', start: .05, end: .72, hitAt: 2.5 };
+  let IMPACT = .42, useVideo = false, vidDur = 5.04;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const geo = {};
+  let target = 0, cur = 0, hit = false, dpr = 1;
+
+  function enableVideo() {
+    if (useVideo) return;
+    useVideo = true;
+    vidDur = vid.duration || vidDur;
+    IMPACT = VID.start + (VID.hitAt / vidDur) * (VID.end - VID.start);
+    pin.classList.add('has-video');
+    dispatchEvent(new Event('brava:video'));   // avisa al telón de carga
+    hit = cur >= IMPACT;                      // no disparar el salpicado si ya pasamos el golpe
+    // "despertar" el video en iOS: muted + playsinline permite play(); lo pausamos de inmediato
+    const pr = vid.play(); if (pr && pr.catch) pr.then(() => vid.pause()).catch(() => {}); else vid.pause();
+    measure();
+  }
+  function loadVideo() {
+    let armed = false;
+    const ready = () => { if (!armed && vid.readyState >= 3) { armed = true; enableVideo(); } };
+    ['loadeddata', 'canplay', 'canplaythrough'].forEach(ev => vid.addEventListener(ev, ready));
+    vid.addEventListener('error', () => { dispatchEvent(new Event('brava:video')); /* se queda la animación de respaldo */ });
+    // Descargarlo completo primero: así cada cambio de currentTime es instantáneo al hacer scroll.
+    fetch(VID.src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(b => { vid.src = URL.createObjectURL(b); vid.load(); })
+      .catch(() => { vid.src = VID.src; vid.load(); });
+  }
+  let lastT = -1;
+  function seek(p) {
+    const t = clamp((p - VID.start) / (VID.end - VID.start)) * Math.max(0, vidDur - .04);
+    if (Math.abs(t - lastT) < 1 / 48) return;   // no pedir el mismo cuadro dos veces
+    lastT = t; vid.currentTime = t;
+  }
+
+  function measure() {
+    const W = pin.clientWidth, H = pin.clientHeight;
+    const chH = chicken.offsetHeight, chW = chicken.offsetWidth;
+    const sTop = sauce.offsetTop, sH = sauce.offsetHeight;
+    geo.W = W; geo.H = H; geo.chW = chW; geo.chH = chH;
+    geo.land = sTop + sH * .42 - chH * .8;
+    geo.top = -chH * 1.55;
+    geo.impactY = sTop + sH * .42;
+    if (useVideo) { geo.impactY = H * .76; geo.chW = Math.min(W, H * 9 / 16) * .6; }   // el charco del video está a ~3/4 de la altura
+    shadow.style.top = (sTop + sH * .45) + 'px';
+    shadow.style.width = (chW * .9) + 'px';
+    shadow.style.height = (chH * .32) + 'px';
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function readScroll() {
+    const total = scene.offsetHeight - pin.offsetHeight;
+    target = clamp(-scene.getBoundingClientRect().top / total);
+  }
+
+  /* salpicado: gotas que vuelan */
+  let drops = [], last = 0, running = false;
+  const tones = ['#ff5a1f', '#e8420e', '#ff7a3d', '#c2310a'];
+  function burst() {
+    const cx = geo.W / 2, cy = geo.impactY, spread = Math.max(.6, geo.W / 900);
+    drops = [];
+    for (let i = 0; i < 90; i++) {
+      const a = -Math.PI * (.04 + .92 * Math.random());
+      const s = (4 + Math.random() * 14) * spread;
+      drops.push({
+        x: cx + (Math.random() - .5) * geo.chW * .7, y: cy,
+        vx: Math.cos(a) * s * 1.2, vy: Math.sin(a) * s - 3,
+        r: 2 + Math.pow(Math.random(), 2) * 11,
+        grow: Math.random() < .22 ? 1.03 : 1,   // algunas gotas vienen hacia la cámara y crecen
+        c: tones[i % tones.length], life: 1
+      });
+    }
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
+  }
+  function tick(now) {
+    const k = Math.min(2.5, (now - last) / 16.67); last = now;
+    ctx.clearRect(0, 0, geo.W, geo.H);
+    drops = drops.filter(d => d.life > 0 && d.y < geo.H + 60 && d.r < 60);
+    for (const d of drops) {
+      d.vy += .45 * k; d.x += d.vx * k; d.y += d.vy * k; d.r *= Math.pow(d.grow, k); d.life -= .011 * k;
+      const sp = Math.hypot(d.vx, d.vy), ang = Math.atan2(d.vy, d.vx);
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, d.life * 2.2);
+      ctx.translate(d.x, d.y); ctx.rotate(ang);
+      ctx.beginPath(); ctx.ellipse(0, 0, d.r * (1 + sp * .045), d.r, 0, 0, Math.PI * 2);
+      ctx.fillStyle = d.c; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-d.r * .2, -d.r * .3, d.r * .28, d.r * .16, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,236,214,.3)'; ctx.fill();
+      ctx.restore();
+    }
+    if (drops.length) requestAnimationFrame(tick);
+    else { running = false; ctx.clearRect(0, 0, geo.W, geo.H); }
+  }
+  function jolt() { world.classList.remove('jolt'); void world.offsetWidth; world.classList.add('jolt'); }
+
+  function frame() {
+    cur = reduce ? target : cur + (target - cur) * .16;
+    if (Math.abs(target - cur) < .0004) cur = target;
+    const p = cur;
+
+    const hf = seg(p, .02, .11);
+    head.style.opacity = 1 - hf;
+    head.style.transform = useVideo ? `translateY(calc(-50% - ${hf * 40}px))` : `translateY(${-hf * 40}px)`;
+    hint.style.opacity = 1 - seg(p, 0, .04);
+
+    if (useVideo) {
+      seek(p);
+    } else {
+      // respaldo: cae desde arriba de la pantalla, entra girando, se acerca y acelera
+      const fall = seg(p, .03, IMPACT);
+      const e = .3 * fall + .7 * fall * fall;
+      const y = lerp(geo.top, geo.land, e);
+      const rot = lerp(-70, 357, 1 - Math.pow(1 - fall, 2.2));
+      const depth = lerp(.78, 1, fall);
+      const k = seg(p, IMPACT, IMPACT + .035), bump = Math.sin(k * Math.PI);
+      chicken.style.transform =
+        `translate3d(${-geo.chW / 2}px,${y}px,0) rotate(${rot}deg) scale(${depth * (1 + .06 * bump)},${depth * (1 - .09 * bump)})`;
+      shadow.style.opacity = Math.min(1, fall * 1.1) * (1 - seg(p, .58, .8));
+      shadow.style.transform = `translate(-50%,-50%) scale(${lerp(.3, 1, fall * fall)})`;
+      sauce.style.transform = `translateX(-50%) scale(${1 + .05 * bump},${1 - .05 * bump})`;
+    }
+
+    if (p >= IMPACT && !hit) { hit = true; if (!reduce) { burst(); jolt(); } dispatchEvent(new Event('brava:hit')); }
+    if (p < IMPACT - .02) hit = false;
+
+    for (const s of splats) {
+      const t0 = IMPACT + s.dt, on = p >= t0;
+      if (on !== s.on) { s.on = on; s.el.classList.toggle('on', on); }
+      s.el.style.setProperty('--drip', (on ? seg(p, t0, t0 + .32) * s.drip : 0) + 'px');
+    }
+
+    const dk = seg(p, .58, .8);
+    dark.style.opacity = dk * .95;
+    splatLayer.style.opacity = 1 - dk * .5;
+
+    words.forEach((w, i) => {
+      const a = .76 + i * .021, v = seg(p, a, a + .045);
+      w.style.opacity = v;
+      w.style.transform = i === words.length - 1 ? `scale(${lerp(1.25, 1, v)})` : `translateY(${(1 - v) * .5}em)`;
+    });
+    sign.style.opacity = seg(p, .96, .99);
+
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener('scroll', readScroll, { passive: true });
+  addEventListener('resize', () => { measure(); readScroll(); });
+  const boot = () => { measure(); readScroll(); cur = target; requestAnimationFrame(frame); loadVideo(); };
+  let ready = 0; const go = () => { if (++ready === 2) boot(); };
+  [chicken, sauce].forEach(img => img.complete ? go() : img.addEventListener('load', go, { once: true }));
+  document.fonts && document.fonts.ready.then(() => { if (ready >= 2) measure(); });
+})();
+
+/* ---------- animaciones al bajar ---------- */
+(() => {
+  const html = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  html.classList.add('rv-on');
+
+  // titulares: envolver cada palabra (respetando el <em> naranja)
+  function splitWords(el) {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    let i = 0;
+    nodes.forEach(n => {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const w = document.createElement('span'), s = document.createElement('span');
+        w.className = 'w'; s.textContent = part; s.style.setProperty('--i', i++);
+        w.appendChild(s); frag.appendChild(w);
+      });
+      n.replaceWith(frag);
+    });
+  }
+
+  const groups = {
+    words: '.sec-head h2.display, .end h2.display',
+    up:    '.sec-head .eyebrow, .sec-head > p, .readout, .facts > div, .legal, .chick, .order-cta',
+    card:  '.menu .dish, .way',
+    tilt:  '.sweets .dish',
+    row:   '.sides .row',
+    pop:   '.lvl',
+    meter: '.meter',
+    drip:  '.drips'
+  };
+  const all = [];
+  for (const [kind, sel] of Object.entries(groups)) {
+    const list = [...document.querySelectorAll(sel)];
+    list.forEach(el => {
+      if (kind === 'words') splitWords(el);
+      el.dataset.rv = kind;
+      // retraso escalonado entre hermanos del mismo tipo
+      let i = 0; for (const o of list) { if (o === el) break; if (o.parentElement === el.parentElement) i++; }
+      el.style.setProperty('--i', i);
+      all.push(el);
+    });
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+      if (e.target.dataset.rv === 'meter') setTimeout(() => e.target.classList.add('settled'), 1800);
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });   // entra apenas asoma (90 % de la altura)
+  all.forEach(el => io.observe(el));
+
+  // respaldo: si alguien baja muy rápido, todo lo que ya pasó o está en pantalla se muestra igual
+  const reveal = el => { el.classList.add('in'); io.unobserve(el); if (el.dataset.rv === 'meter') setTimeout(() => el.classList.add('settled'), 1800); };
+  let pending = all.slice(), queued = false;
+  function sweep() {
+    queued = false;
+    const limit = innerHeight * .95;
+    pending = pending.filter(el => {
+      if (el.classList.contains('in')) return false;
+      if (el.getBoundingClientRect().top < limit) { reveal(el); return false; }
+      return true;
+    });
+    if (!pending.length) removeEventListener('scroll', onScroll);
+  }
+  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(sweep); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('load', sweep);
+})();
+
+/* ---------- portada con profundidad, franja que acelera y botón flotante ---------- */
+(() => {
+  const $ = id => document.getElementById(id);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = $('inicio'), photo = hero.querySelector('.hero-photo'), copy = hero.querySelector('.hero-copy');
+  const track = document.querySelector('.ticker-track'), ticker = document.querySelector('.ticker');
+  const fab = $('fab'), scene = $('scene');
+
+  let lastY = scrollY, dir = 1, boost = 0, queued = false;
+
+  function onFrame() {
+    queued = false;
+    const y = scrollY, h = hero.offsetHeight;
+    if (!still && y < h + 40) {
+      photo.style.setProperty('--py', (y * .22).toFixed(1) + 'px');
+      copy.style.transform = `translate3d(0,${(-y * .12).toFixed(1)}px,0)`;
+      copy.style.opacity = (1 - Math.min(1, y / (h * .85)) * .7).toFixed(3);
+    }
+    // botón flotante: después de la portada, escondido durante la caída y al llegar al pie
+    const mid = y + innerHeight / 2, sTop = scene.offsetTop, sBot = sTop + scene.offsetHeight;
+    fab.classList.toggle('show', y > h * .6 && !(mid > sTop && mid < sBot));
+    fab.classList.toggle('far', y > innerHeight * 1.6);
+  }
+  addEventListener('scroll', () => {
+    const d = scrollY - lastY; lastY = scrollY;
+    if (d) { dir = d > 0 ? 1 : -1; boost = Math.min(1400, boost + Math.abs(d) * 5); }
+    if (!queued) { queued = true; requestAnimationFrame(onFrame); }
+  }, { passive: true });
+  addEventListener('resize', onFrame);
+  onFrame();
+  $('to-top').addEventListener('click', () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }));
+
+  // franja naranja: corre sola y acelera (o se regresa) según cómo bajás
+  if (still || !track) return;
+  track.style.animation = 'none';
+  let x = 0, half = 0, last = 0, on = false, running = false;
+  const measure = () => { half = track.scrollWidth / 2; };
+  function loop(t) {
+    const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+    boost *= Math.pow(.05, dt);
+    const base = half / 26;
+    x -= (base + boost * .4) * dir * dt;
+    if (x <= -half) x += half; if (x > 0) x -= half;
+    track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    if (on) requestAnimationFrame(loop); else running = false;
+  }
+  new IntersectionObserver(([e]) => {
+    on = e.isIntersecting;
+    if (on && !running) { running = true; measure(); last = performance.now(); requestAnimationFrame(loop); }
+  }).observe(ticker);
+  addEventListener('resize', measure);
+  document.fonts && document.fonts.ready.then(measure);
+})();
+
+/* ---------- menú hamburguesa ---------- */
+(() => {
+  const b = document.getElementById('burger'), sh = document.getElementById('sheet'), top = document.getElementById('top');
+  let open = false;
+  function set(o) {
+    open = o;
+    b.setAttribute('aria-expanded', String(o));
+    b.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú');
+    top.classList.toggle('menu-open', o);
+    document.documentElement.style.overflow = o ? 'hidden' : '';
+    if (o) {
+      sh.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('open')));
+      sh.querySelector('nav a').focus({ preventScroll: true });
+    } else {
+      sh.classList.remove('open');
+      setTimeout(() => { if (!open) sh.hidden = true; }, 560);
+    }
+  }
+  b.addEventListener('click', () => set(!open));
+  sh.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && open) { set(false); b.focus(); } });
+  matchMedia('(min-width:700px)').addEventListener('change', e => { if (e.matches && open) set(false); });
+})();
+
+/* ---------- sonido del splash (apagado por defecto; se sintetiza, no hay archivo de audio) ---------- */
+(() => {
+  const btn = document.getElementById('snd');
+  let ac = null, on = false;
+  try { on = localStorage.getItem('brava-sonido') === '1'; } catch (e) {}
+  const paint = () => btn.setAttribute('aria-pressed', String(on));
+  function splat(vol = 1) {
+    if (!ac) return;
+    const t = ac.currentTime, out = ac.createGain(); out.gain.value = .8 * vol; out.connect(ac.destination);
+    // golpe grave
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .22);
+    g.gain.setValueAtTime(1, t); g.gain.exponentialRampToValueAtTime(.001, t + .3);
+    o.connect(g).connect(out); o.start(t); o.stop(t + .32);
+    // chapoteo (ruido filtrado)
+    const len = Math.floor(ac.sampleRate * .55), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+    const n = ac.createBufferSource(), f = ac.createBiquadFilter(), ng = ac.createGain();
+    n.buffer = buf; f.type = 'bandpass'; f.Q.value = 1.1;
+    f.frequency.setValueAtTime(2200, t); f.frequency.exponentialRampToValueAtTime(260, t + .45);
+    ng.gain.value = .9; n.connect(f).connect(ng).connect(out); n.start(t);
+    // gotitas que caen después
+    [.18, .29, .37, .5].forEach((dt, i) => {
+      const q = ac.createOscillator(), qg = ac.createGain(), at = t + dt;
+      q.type = 'sine'; q.frequency.setValueAtTime(900 + i * 260, at); q.frequency.exponentialRampToValueAtTime(380 + i * 90, at + .07);
+      qg.gain.setValueAtTime(.0001, at); qg.gain.exponentialRampToValueAtTime(.18, at + .005); qg.gain.exponentialRampToValueAtTime(.0001, at + .09);
+      q.connect(qg).connect(out); q.start(at); q.stop(at + .1);
+    });
+  }
+  function ensure() {
+    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return false; ac = new C(); }
+    if (ac.state === 'suspended') ac.resume();
+    return true;
+  }
+  btn.addEventListener('click', () => {
+    on = !on; paint();
+    try { localStorage.setItem('brava-sonido', on ? '1' : '0'); } catch (e) {}
+    if (on && ensure()) splat(.7);   // muestra cómo suena
+  });
+  addEventListener('brava:hit', () => { if (on && ensure()) splat(); });
+  paint();
+})();
+
+/* ---------- cursor de salsa con rastro (solo computadora con mouse) ---------- */
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('saucy');
+  const cv = document.createElement('canvas'); cv.className = 'trail'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, drops = [], lx = null, ly = null, acc = 0, running = false;
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    if (lx !== null) acc += Math.hypot(e.clientX - lx, e.clientY - ly);
+    lx = e.clientX; ly = e.clientY;
+    if (acc < 16) return; acc = 0;
+    if (drops.length > 70) drops.shift();
+    drops.push({ x: lx + (Math.random() - .5) * 4, y: ly + 10, r: 1.6 + Math.random() * 2.6, vy: .4 + Math.random() * .6, life: 1 });
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }, { passive: true });
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    drops = drops.filter(d => d.life > 0);
+    for (const d of drops) {
+      d.vy += .12; d.y += d.vy; d.life -= .03;
+      ctx.globalAlpha = Math.max(0, d.life);
+      ctx.beginPath(); ctx.ellipse(d.x, d.y, d.r, d.r * (1 + d.vy * .08), 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#ff5a1f'; ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (drops.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, W, H); }
+  }
+})();
+
+/* ---------- horario: "abierto ahora" con la hora de Nicaragua ---------- */
+(() => {
+  const badge = document.getElementById('open-now'), rows = [...document.querySelectorAll('#hours li')];
+  const sched = {};   // día (0 = domingo) -> [abre, cierra] en horas
+  rows.forEach(li => li.dataset.days.split(',').forEach(d => { sched[d] = [+li.dataset.open, +li.dataset.close, li]; }));
+  const fmt = h => { const ap = h >= 12 ? 'p.m.' : 'a.m.', x = h % 12 || 12; return x + ' ' + ap; };
+  const dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  function now() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Managua', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      const get = t => (parts.find(p => p.type === t) || {}).value;
+      return { day: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday')), h: +get('hour') + (+get('minute')) / 60 };
+    } catch (e) { const d = new Date(); return { day: d.getDay(), h: d.getHours() + d.getMinutes() / 60 }; }
+  }
+  function paint() {
+    const { day, h } = now(), [o, c, li] = sched[day];
+    rows.forEach(r => r.classList.toggle('today', r === li));
+    const open = h >= o && h < c;
+    let txt;
+    if (open) txt = 'Abierto ahora · cierra a las ' + fmt(c);
+    else if (h < o) txt = 'Cerrado · abre hoy a las ' + fmt(o);
+    else { const n = (day + 1) % 7; txt = 'Cerrado · abre ' + (n === (day + 1) % 7 ? 'mañana' : 'el ' + dias[n]) + ' a las ' + fmt(sched[n][0]); }
+    badge.classList.toggle('is-open', open); badge.classList.toggle('is-closed', !open);
+    badge.querySelector('span').textContent = txt;
+  }
+  paint(); setInterval(paint, 60000);
+})();
+
+/* ---------- telón de carga ---------- */
+(() => {
+  const html = document.documentElement, c = document.getElementById('curtain');
+  if (!html.classList.contains('loading')) { html.classList.add('ready'); if (c) c.remove(); return; }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t0 = performance.now();
+  const MIN = reduce ? 0 : 1800, MAX = 5000;   // se ve al menos 1.8 s; nunca más de 5 s
+  let loaded = document.readyState === 'complete', video = false, done = false;
+  function lift() {
+    if (done) return; done = true;
+    const wait = Math.max(0, MIN - (performance.now() - t0));
+    setTimeout(() => {
+      c.classList.add('up');
+      html.classList.remove('loading'); html.classList.add('ready');
+      try { sessionStorage.setItem('brava-telon', '1'); } catch (e) {}
+      setTimeout(() => c.remove(), 1200);
+    }, wait);
+  }
+  const check = () => { if (loaded && video) lift(); };
+  addEventListener('load', () => { loaded = true; check(); });
+  addEventListener('brava:video', () => { video = true; check(); });
+  setTimeout(lift, MAX);
+})();
+</script>
+</body>
+</html>

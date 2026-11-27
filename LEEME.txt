@@ -1,0 +1,19 @@
+BRAVA · Pollo Buffalo — sitio completo
+=======================================
+
+Contenido de esta carpeta:
+  index.html          la página (todo el diseño, animaciones y textos)
+  img\                21 fotos del menú, salsa, manchas, portada
+  video\              caida-scroll.mp4 (la escena de la pechuga cayendo)
+  HANDOFF-brava.md    notas del proyecto para seguir trabajándolo con Claude
+
+Cómo abrirlo:
+  1. Descomprimí el .zip completo (no abras el index.html desde dentro del zip).
+  2. Dejá index.html, img\ y video\ juntos en la misma carpeta.
+  3. Doble clic en index.html (mejor en Chrome o Edge).
+
+Notas:
+  - Necesita internet para cargar las tipografías (Big Shoulders Display y Figtree).
+    Sin internet funciona, pero con letras genéricas.
+  - Para subirlo a un hosting (Netlify, Vercel, cPanel...), subí la carpeta tal cual.
+  - El telón de carga solo sale la primera vez que se abre en cada pestaña.
